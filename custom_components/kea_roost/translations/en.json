@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Create an API token on the Settings page of Kea Roost. The scope read shows devices and leases, disconnect can also disconnect WiFi clients.",
+        "data": { "url": "URL", "token": "API token", "verify_ssl": "Verify SSL certificate" },
+        "data_description": { "url": "Address of Kea Roost with its subpath, for example {example}" }
+      },
+      "reconfigure": {
+        "description": "Enter the API token again, or a new one.",
+        "data": { "url": "URL", "token": "API token", "verify_ssl": "Verify SSL certificate" },
+        "data_description": { "url": "Address of Kea Roost with its subpath, for example {example}" }
+      },
+      "reauth_confirm": {
+        "title": "New API token needed",
+        "description": "Kea Roost no longer accepts the API token. Create a new one on its Settings page.",
+        "data": { "token": "API token" }
+      }
+    },
+    "error": {
+      "cannot_connect": "No Kea Roost with API tokens answers at this address",
+      "invalid_auth": "Kea Roost does not accept this API token",
+      "invalid_url": "This is not an http or https address"
+    },
+    "abort": {
+      "already_configured": "This Kea Roost is already set up",
+      "reauth_successful": "The new API token works",
+      "reconfigure_successful": "The new settings work"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": { "sidebar": "Show in the sidebar" },
+        "data_description": { "sidebar": "Adds a page with all devices, which only administrators see." }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active_leases": { "name": "Active leases", "unit_of_measurement": "leases" },
+      "wifi_clients": { "name": "WiFi clients", "unit_of_measurement": "clients" },
+      "devices_online": { "name": "Devices online", "unit_of_measurement": "devices" },
+      "pool_usage": { "name": "Pool usage {subnet}" }
+    },
+    "binary_sensor": {
+      "server": { "name": "Server {name}" }
+    }
+  },
+  "services": {
+    "disconnect": {
+      "name": "Disconnect WiFi client",
+      "description": "Takes a device off its access point. It is not blocked and may reconnect at once. Needs an API token with the scope disconnect.",
+      "fields": {
+        "mac": { "name": "MAC address", "description": "MAC address of the device." },
+        "config_entry_id": { "name": "Kea Roost", "description": "The Kea Roost to use. Empty uses the first one." }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": { "message": "Kea Roost is not set up or offline" },
+    "invalid_mac": { "message": "This is not a MAC address" },
+    "disconnect_failed": { "message": "Could not disconnect the device: {error}" }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "kea_roost",
+  "name": "Kea Roost",
+  "codeowners": ["@vgropp"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
+  "documentation": "https://github.com/vgropp/kea-roost-ha",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/vgropp/kea-roost-ha/issues",
+  "loggers": ["custom_components.kea_roost"],
+  "requirements": [],
+  "version": "0.2.0"
+}

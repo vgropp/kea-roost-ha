@@ -1,0 +1,7 @@
+# The release of Home Assistant the tests run against. Upgrade both lines together.
+-c https://raw.githubusercontent.com/home-assistant/core/2026.12.3/homeassistant/package_constraints.txt
+# The extra pins the Bluetooth libraries its fixtures patch.
+pytest-homeassistant[bluetooth]==2026.12.3
+# The integration depends on the frontend. The constraints above pin its version.
+home-assistant-frontend
+ruff==0.17.8

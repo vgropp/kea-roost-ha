@@ -1,0 +1,11 @@
+disconnect:
+  fields:
+    mac:
+      required: true
+      example: "00:00:5e:00:53:01"
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: kea_roost

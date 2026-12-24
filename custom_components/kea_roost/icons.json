@@ -1,0 +1,16 @@
+{
+  "entity": {
+    "sensor": {
+      "active_leases": { "default": "mdi:ip-network" },
+      "wifi_clients": { "default": "mdi:wifi" },
+      "devices_online": { "default": "mdi:devices" },
+      "pool_usage": { "default": "mdi:gauge" }
+    },
+    "binary_sensor": {
+      "server": { "default": "mdi:server-network", "state": { "off": "mdi:server-network-off" } }
+    }
+  },
+  "services": {
+    "disconnect": { "service": "mdi:wifi-off" }
+  }
+}

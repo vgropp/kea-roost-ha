@@ -1,0 +1,60 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices"
+  ],
+  "semanticCommits": "enabled",
+  "automergeType": "branch",
+  "separateMinorPatch": true,
+  "packageRules": [
+    {
+      "description": "Patches merge by themselves once the checks pass, everything else gets a pull request",
+      "matchUpdateTypes": [
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "A version that suddenly points to another commit needs a look",
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "matchCurrentValue": "/^v?[0-9]/",
+      "automerge": false
+    },
+    {
+      "description": "All of this runs code in CI; a compromised release usually surfaces within days. Actions followed by branch have no release date to wait for",
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch"
+      ],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "The test helpers and the constraints belong to the same release of Home Assistant",
+      "matchPackageNames": [
+        "homeassistant",
+        "pytest-homeassistant"
+      ],
+      "groupName": "Home Assistant"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The release of Home Assistant whose constraints the tests use",
+      "managerFilePatterns": [
+        "/^requirements_test\\.txt$/"
+      ],
+      "matchStrings": [
+        "home-assistant/core/(?<currentValue>[^/]+)/homeassistant/package_constraints\\.txt"
+      ],
+      "depNameTemplate": "homeassistant",
+      "datasourceTemplate": "pypi"
+    }
+  ]
+}
