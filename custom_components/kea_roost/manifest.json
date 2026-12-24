@@ -1,8 +1,10 @@
 {
   "domain": "kea_roost",
   "name": "Kea Roost",
+  "categories": ["computers_network.routers_network"],
   "codeowners": ["@vgropp"],
   "config_flow": true,
+  "connectivity": ["network"],
   "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
   "documentation": "https://github.com/vgropp/kea-roost-ha",
   "integration_type": "service",

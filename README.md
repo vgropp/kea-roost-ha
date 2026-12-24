@@ -21,11 +21,12 @@ Assistant only asks its API.
 
 ## Installation
 
-[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=vgropp&repository=kea-roost-ha&category=integration)
+<!-- ha-marketplace:exclude-start -->
+[![Open Kea Roost in the Marketplace of your Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vgropp&repository=kea-roost-ha&category=integration)
+<!-- ha-marketplace:exclude-end -->
 
-1. Open this repository in HACS with the button above, or add it there as a custom
-   repository of the type Integration, and download Kea Roost. Or copy `custom_components/kea_roost` to `custom_components` in your
-   configuration folder.
+1. Open Kea Roost in the Marketplace with the button above and install it. Or copy
+   `custom_components/kea_roost` to `custom_components` in your configuration folder.
 2. Restart Home Assistant.
 3. In Kea Roost, create an API token on the Settings page. The scope `read` is enough to
    show devices; choose `disconnect` if Home Assistant may disconnect WiFi clients.

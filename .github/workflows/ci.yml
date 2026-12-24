@@ -7,7 +7,7 @@ on:
   push:
     branches: [main, "renovate/**"]
   pull_request:
-  # The rules of Home Assistant and HACS change without a commit here.
+  # The rules of Home Assistant and its Marketplace change without a commit here.
   schedule:
     - cron: "41 4 * * 1"
   workflow_dispatch:

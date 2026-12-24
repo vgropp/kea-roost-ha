@@ -1,7 +1,7 @@
 name: draft
 
 # Every green commit on main renews the draft release of the version in manifest.json.
-# Publishing the draft creates the tag, and HACS offers the release.
+# Publishing the draft creates the tag, and the Marketplace offers the release.
 on:
   workflow_run:
     workflows: [ci]
