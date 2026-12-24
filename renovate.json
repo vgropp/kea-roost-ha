@@ -44,7 +44,7 @@
     },
     {
       "description": "The tests run on the Python that Home Assistant ships with, so it changes only together with it",
-      "matchPackageNames": [
+      "matchDepNames": [
         "python"
       ],
       "enabled": false
